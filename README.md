@@ -2,11 +2,11 @@
 
 # OpenVault Icon Button for Elementor
 
-![Version](https://img.shields.io/badge/version-1.0.8-c8ff3e) ![WordPress](https://img.shields.io/badge/WordPress-6.5%2B-21759b) ![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4) ![License](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)
+[![WordPress.org](https://img.shields.io/wordpress/plugin/v/openvault-icon-button-for-elementor?label=wordpress.org)](https://wordpress.org/plugins/openvault-icon-button-for-elementor/) [![Active installs](https://img.shields.io/wordpress/plugin/installs/openvault-icon-button-for-elementor)](https://wordpress.org/plugins/openvault-icon-button-for-elementor/) ![WordPress](https://img.shields.io/badge/WordPress-6.5%2B-21759b) ![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4) ![License](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)
 
-Button with icon for the Elementor V4 atomic editor, with modern hover effects and icon animations. CSS only, no jQuery.
+Button with icon for the Elementor V4 atomic editor, with modern hover effects and icon animations. Lightweight, no jQuery.
 
-**[Download the free plugin](https://openvault.pro/plugins/openvault-icon-button-for-elementor?utm_source=github&utm_medium=readme&utm_campaign=openvault-icon-button-for-elementor)** · [Plugin page and docs](https://openvault.pro/plugins/openvault-icon-button-for-elementor?utm_source=github&utm_medium=readme&utm_campaign=openvault-icon-button-for-elementor) · [All OpenVault plugins](https://openvault.pro/plugins?utm_source=github&utm_medium=readme&utm_campaign=openvault-icon-button-for-elementor)
+**[Install from wordpress.org](https://wordpress.org/plugins/openvault-icon-button-for-elementor/)** · [Plugin page and docs](https://openvault.pro/plugins/openvault-icon-button-for-elementor?utm_source=github&utm_medium=readme&utm_campaign=openvault-icon-button-for-elementor) · [All OpenVault plugins](https://openvault.pro/plugins?utm_source=github&utm_medium=readme&utm_campaign=openvault-icon-button-for-elementor) · [Reviews](https://wordpress.org/support/plugin/openvault-icon-button-for-elementor/reviews/) · [Support forum](https://wordpress.org/support/plugin/openvault-icon-button-for-elementor/)
 
 ## Description
 

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       OpenVault Icon Button for Elementor
  * Plugin URI:        https://openvault.pro/plugins/openvault-icon-button-for-elementor
- * Description:       Button with icon for Elementor V4 (atomic editor): any SVG or library icon, before or after the text, with modern hover effects and icon animations. Lightweight: CSS only, plus 1 KB of JavaScript for the pointer effects.
+ * Description:       Button with icon for Elementor V4 (atomic editor): any SVG or library icon, before or after the text, with modern hover effects and icon animations. Lightweight: a small stylesheet, plus 1 KB of JavaScript only for the pointer effects.
  * Version:           1.0.8
  * Author:            OpenVault
  * Author URI:        https://openvault.pro

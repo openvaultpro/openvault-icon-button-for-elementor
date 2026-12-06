@@ -8,7 +8,7 @@ Stable tag: 1.0.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Button with icon for the Elementor V4 atomic editor, with modern hover effects and icon animations. CSS only, no jQuery.
+Button with icon for the Elementor V4 atomic editor, with modern hover effects and icon animations. Lightweight, no jQuery.
 
 == Description ==
 
