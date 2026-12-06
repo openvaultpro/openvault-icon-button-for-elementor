@@ -29,6 +29,8 @@ Features:
 
 Requires Elementor 4 with the atomic editor (V4) enabled. Look for **Icon Button** in the OpenVault category of the widgets panel, or next to the Button in Atomic elements.
 
+**[Try every effect and icon animation live](https://openvault.pro/plugins/openvault-icon-button-for-elementor?utm_source=wordpress.org&utm_medium=readme&utm_campaign=icon-button#ib-fx)** before you install it.
+
 == Frequently Asked Questions ==
 
 = Where do I change the colours and the spacing between icon and text? =
