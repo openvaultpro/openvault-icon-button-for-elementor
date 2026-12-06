@@ -1,0 +1,157 @@
+/* OpenVault Icon Button. Colours, spacing and type live in Elementor's Style tab;
+   this file only draws the icon slot and the effects.
+
+   Every transition shares one duration and one curve (--ovib-dur, --ovib-ease),
+   on the way in and on the way out.
+
+   Colour rule: anything that TRANSITIONS or ANIMATES uses var(--ovib-fx) as is,
+   never color-mix() over it. --ovib-fx defaults to currentColor, and browsers do
+   not interpolate color-mix(currentColor ...): the colour stays transparent for
+   the whole transition and pops in at the end. Static layers may use color-mix. */
+.ovib {
+	--ovib-fx: currentColor;
+	--ovib-dur: .45s;
+	--ovib-ease: cubic-bezier(.22, 1, .36, 1);
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	cursor: pointer;
+	text-decoration: none;
+	-webkit-tap-highlight-color: transparent;
+	transition-property: transform, box-shadow, background-color, color, border-color;
+	transition-duration: var(--ovib-dur);
+	transition-timing-function: var(--ovib-ease);
+}
+.ovib:focus-visible { outline: 2px solid var(--ovib-fx); outline-offset: 3px; }
+.ovib__label { position: relative; z-index: 1; transition: transform var(--ovib-dur) var(--ovib-ease); }
+.ovib__icon {
+	position: relative;
+	z-index: 1;
+	flex: none;
+	display: inline-grid;
+	width: calc(var(--ovib-icon, 110) * .01em);
+	height: calc(var(--ovib-icon, 110) * .01em);
+	overflow: hidden;
+	transition-property: transform, max-width, margin, opacity;
+	transition-duration: var(--ovib-dur);
+	transition-timing-function: var(--ovib-ease);
+}
+.ovib__glyph {
+	grid-area: 1 / 1;
+	display: block;
+	width: 100%;
+	height: 100%;
+	transition: transform var(--ovib-dur) var(--ovib-ease);
+}
+.ovib__glyph svg, .ovib__glyph img { display: block; width: 100%; height: 100%; }
+.ovib--before .ovib__icon { order: -1; }
+.ovib__glyph--next { transform: translateX(-130%); }
+
+/* ---------- layers drawn behind the content ---------- */
+.ovib--fx-shine::after,
+.ovib--fx-fill::before,
+.ovib--fx-border::before,
+.ovib--fx-spotlight::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	border-radius: inherit;
+	pointer-events: none;
+}
+
+/* Shine: sweeps once on the way in; on the way out it jumps back unseen (it is outside the button).
+   The gradient never changes, only moves, so color-mix is safe here. */
+.ovib--fx-shine::after {
+	background: linear-gradient(115deg, transparent 30%, color-mix(in srgb, var(--ovib-fx) 50%, transparent) 48%, color-mix(in srgb, var(--ovib-fx) 15%, transparent) 55%, transparent 70%);
+	transform: translateX(-110%);
+}
+
+.ovib--fx-fill::before {
+	background: color-mix(in srgb, var(--ovib-fx) 22%, transparent);
+	transform: scaleX(0);
+	transform-origin: right;
+	transition: transform var(--ovib-dur) var(--ovib-ease);
+}
+
+@property --ovib-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.ovib--fx-border::before {
+	padding: 2px;
+	background: conic-gradient(from var(--ovib-angle), transparent 0 60%, var(--ovib-fx) 80%, transparent 100%);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+	animation: ovib-spin 3.2s linear infinite;
+}
+@keyframes ovib-spin { to { --ovib-angle: 360deg; } }
+
+/* Glow: the resting shadows already exist, tucked under the button, so the
+   transition only grows them and never has to fade a colour in. */
+.ovib--fx-glow { box-shadow: 0 0 0 -2px var(--ovib-fx), 0 8px 0 -10px var(--ovib-fx); }
+
+/* Lift: the hit area reaches below the button, so a pointer at its bottom edge
+   does not fall out when it rises and make it flicker. */
+/* Its coloured shadow rests tucked under the button and grows, like the glow. */
+.ovib--fx-lift { overflow: visible; box-shadow: 0 12px 0 -14px var(--ovib-fx); }
+.ovib--fx-lift::after { content: ""; position: absolute; inset: 0 0 -4px; }
+
+.ovib--fx-pulse { animation: ovib-pulse 2.2s cubic-bezier(.4, 0, .6, 1) infinite; }
+@keyframes ovib-pulse {
+	0% { box-shadow: 0 0 0 0 var(--ovib-fx); }
+	70%, 100% { box-shadow: 0 0 0 14px transparent; }
+}
+
+.ovib--fx-spotlight::before {
+	background: radial-gradient(160px circle at var(--ovib-x, 50%) var(--ovib-y, 50%), color-mix(in srgb, var(--ovib-fx) 35%, transparent), transparent 70%);
+	opacity: 0;
+	transition: opacity var(--ovib-dur) var(--ovib-ease);
+}
+
+.ovib--fx-magnetic { transform: translate(var(--ovib-mx, 0), var(--ovib-my, 0)); }
+.ovib--fx-magnetic .ovib__label { transform: translate(calc(var(--ovib-mx, 0px) * .4), calc(var(--ovib-my, 0px) * .4)); }
+
+.ovib__ripple {
+	position: absolute;
+	z-index: 0;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--ovib-fx) 35%, transparent);
+	transform: scale(0);
+	pointer-events: none;
+	animation: ovib-ripple .65s var(--ovib-ease) forwards;
+}
+@keyframes ovib-ripple { to { transform: scale(1); opacity: 0; } }
+
+/* ---------- icon "reveal": hidden until hover, the gap closes with it ---------- */
+.ovib--icon-reveal .ovib__icon { max-width: 0; opacity: 0; margin-inline-start: -10px; }
+.ovib--before.ovib--icon-reveal .ovib__icon { margin-inline: 0 -10px; }
+
+/* ---------- hover and keyboard focus (pointer devices; touch skips sticky hover) ---------- */
+@media (hover: hover) {
+	.ovib:is(:hover, :focus-visible).ovib--fx-shine::after { transform: translateX(110%); transition: transform calc(var(--ovib-dur) * 2) var(--ovib-ease); }
+	.ovib:is(:hover, :focus-visible).ovib--fx-fill::before { transform: scaleX(1); transform-origin: left; }
+	.ovib:is(:hover, :focus-visible).ovib--fx-glow { box-shadow: 0 0 14px -2px var(--ovib-fx), 0 8px 28px -10px var(--ovib-fx); }
+	.ovib:is(:hover, :focus-visible).ovib--fx-lift { transform: translateY(-3px); box-shadow: 0 12px 24px -14px var(--ovib-fx); }
+	.ovib:is(:hover, :focus-visible).ovib--fx-pulse { animation-play-state: paused; }
+	.ovib:is(:hover, :focus-visible).ovib--fx-spotlight::before { opacity: 1; }
+
+	.ovib:is(:hover, :focus-visible).ovib--icon-slide .ovib__icon { transform: translateX(4px); }
+	.ovib--before:is(:hover, :focus-visible).ovib--icon-slide .ovib__icon { transform: translateX(-4px); }
+	.ovib:is(:hover, :focus-visible).ovib--icon-swap .ovib__glyph { transform: translateX(130%); }
+	.ovib:is(:hover, :focus-visible).ovib--icon-swap .ovib__glyph--next { transform: translateX(0); }
+	.ovib:is(:hover, :focus-visible).ovib--icon-reveal .ovib__icon { max-width: 4em; opacity: 1; margin: 0; }
+	.ovib:is(:hover, :focus-visible).ovib--icon-spin .ovib__glyph { transform: rotate(360deg); transition-duration: calc(var(--ovib-dur) * 1.5); }
+	.ovib:is(:hover, :focus-visible).ovib--icon-bounce .ovib__glyph { animation: ovib-bounce calc(var(--ovib-dur) * 1.5) var(--ovib-ease); }
+	.ovib:is(:hover, :focus-visible).ovib--icon-wiggle .ovib__glyph { animation: ovib-wiggle calc(var(--ovib-dur) * 1.4) ease-in-out; }
+}
+.ovib:active { transform: scale(.97); transition-duration: .12s; }
+.ovib--fx-magnetic:active { transform: translate(var(--ovib-mx, 0), var(--ovib-my, 0)) scale(.97); }
+
+@keyframes ovib-bounce { 30% { transform: translateY(-30%); } 55% { transform: translateY(8%); } 75% { transform: translateY(-10%); } }
+@keyframes ovib-wiggle { 20%, 60% { transform: rotate(-14deg); } 40%, 80% { transform: rotate(14deg); } }
+
+/* Motion off on request: colour, shadow and focus changes stay, movement goes. */
+@media (prefers-reduced-motion: reduce) {
+	.ovib, .ovib *, .ovib::before, .ovib::after { animation: none !important; transition-property: color, background-color, border-color, opacity, box-shadow !important; }
+	.ovib, .ovib .ovib__label, .ovib .ovib__icon, .ovib .ovib__glyph { transform: none !important; }
+	.ovib--fx-shine::after, .ovib__glyph--next { display: none; }
+}

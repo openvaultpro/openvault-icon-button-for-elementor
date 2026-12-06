@@ -1,0 +1,20 @@
+{% import 'elementor/macros' as m %}
+{%- set allowed_tags = '<b><strong><sup><sub><s><em><i><u><del><span><br>' -%}
+{%- set has_link = settings.link is defined and settings.link.href is defined and settings.link.href is not empty -%}
+{%- set effect = settings.effect | default('shine') -%}
+{%- set motion = settings.icon_motion | default('slide') -%}
+{%- set classes = settings.classes | merge( [ base_styles.base, m.default_tag_class(tag), 'ovib', 'ovib--fx-' ~ effect, 'ovib--icon-' ~ motion, 'ovib--' ~ (settings.icon_position | default('after')) ] ) | join(' ') -%}
+{%- set size = settings.icon_size is not empty ? settings.icon_size : 110 -%}
+{%- set style = '--ovib-icon:' ~ (size + 0) ~ ';' -%}
+{%- if settings.effect_color is not empty and settings.effect_color matches '/^#[0-9a-fA-F]{3,8}$/' -%}
+	{%- set style = style ~ '--ovib-fx:' ~ settings.effect_color ~ ';' -%}
+{%- endif -%}
+{%- set icon = settings.icon.html is defined ? settings.icon.html : '' -%}
+<{{ tag | e('html_tag') }}
+	{%- if has_link %}{{ m.render_link_attributes(settings.link) }}{% endif %} class="{{ classes }}" style="{{ style }}" data-interaction-id="{{ interaction_id }}"
+	{{- m.render_custom_attributes(settings) }}>
+	<span class="ovib__label">{{ settings.text | striptags(allowed_tags) | raw }}</span>
+	{%- if icon is not empty %}
+	<span class="ovib__icon" aria-hidden="true"><span class="ovib__glyph">{{ icon | raw }}</span>{% if motion == 'swap' %}<span class="ovib__glyph ovib__glyph--next">{{ icon | raw }}</span>{% endif %}</span>
+	{%- endif %}
+</{{ tag | e('html_tag') }}>
