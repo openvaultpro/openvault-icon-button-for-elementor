@@ -27,8 +27,6 @@ Features:
 
 Requires Elementor 4 with the atomic editor (V4) enabled. Look for **Icon Button** in the OpenVault category of the widgets panel, or next to the Button in Atomic elements.
 
-**[Try every effect and icon animation live](https://openvault.pro/plugins/openvault-icon-button-for-elementor?utm_source=github&utm_medium=readme&utm_campaign=icon-button#ib-fx)** before you install it.
-
 ## Screenshots
 
 ![Icon Button in the Elementor V4 editor: text, icon, position, size and effects in the Content tab.](.github/assets/screenshot-1.png)
@@ -56,7 +54,7 @@ No. It is built on the V4 atomic widget system.
 - **[AI Alt Text & Image Renamer](https://openvault.pro/plugins/openvault-ai-image-renamer?utm_source=github&utm_medium=readme&utm_campaign=openvault-icon-button-for-elementor)**: alt text and SEO filenames for your media library, written by a vision model (OpenAI, Anthropic or Gemini). Free + Pro.
 - **[AI Translator for WPML](https://openvault.pro/plugins/openvault-ai-translator-for-wpml?utm_source=github&utm_medium=readme&utm_campaign=openvault-icon-button-for-elementor)**: translate your WordPress site with AI through WPML, with translation memory and cost per language.
 
-Also on wordpress.org: [Cloudflare Turnstile for Elementor Forms](https://wordpress.org/plugins/openvault-human-check-for-elementor-forms/), [reCAPTCHA for Elementor Forms](https://wordpress.org/plugins/openvault-spam-shield-with-recaptcha-for-elementor/), [Mega Menu for Elementor](https://wordpress.org/plugins/openvault-mega-menu-for-elementor/).
+Also on wordpress.org: [Cloudflare Turnstile for Elementor Forms](https://wordpress.org/plugins/openvault-human-check-for-elementor-forms/), [reCAPTCHA for Elementor Forms](https://wordpress.org/plugins/openvault-spam-shield-with-recaptcha-for-elementor/), [Mega Menu for Elementor](https://wordpress.org/plugins/openvault-mega-menu-for-elementor/), [Mobile Carousel for Elementor](https://wordpress.org/plugins/openvault-mobile-carousel-for-elementor/).
 
 All our wordpress.org plugins: [profiles.wordpress.org/openvault](https://profiles.wordpress.org/openvault/).
 
